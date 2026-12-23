@@ -8,7 +8,7 @@
     "server": "istio-envoy",
     "x-envoy-upstream-service-time": "22",
     "x-user-id": "5",
-    "x-user-name": "%EC%86%90%EC%84%B1%EC%A4%80",
+    "x-user-name": "demo-user",
     "x-user-admin": "true",
     "x-request-id": "fc43482a-22b5-4682-b304-095d17eabc96",
     "vary": "origin, access-control-request-method, access-control-request-headers",
@@ -45,7 +45,7 @@
         "workflow_id": "workflow_019c3c1a5eec819b0c3bfe04de7a59c1d10a5182"
       },
       {
-        "workflow_name": "x2bee 에이전트",
+        "workflow_name": "demo 에이전트",
         "workflow_id": "workflow_019c35fac73b3a332c2d03a9055cf057c5b150d7"
       },
       {
