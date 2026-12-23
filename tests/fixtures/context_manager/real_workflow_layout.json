@@ -11,7 +11,7 @@
         ],
         "msg": "Field required",
         "input": {
-          "workflow_name": "x2bee 에이전트"
+          "workflow_name": "demo 에이전트"
         }
       }
     ]

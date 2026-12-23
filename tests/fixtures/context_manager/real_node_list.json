@@ -8,7 +8,7 @@
     "server": "istio-envoy",
     "x-envoy-upstream-service-time": "13",
     "x-user-id": "5",
-    "x-user-name": "%EC%86%90%EC%84%B1%EC%A4%80",
+    "x-user-name": "demo-user",
     "x-user-admin": "true",
     "x-request-id": "e261d319-5aea-41c8-88f9-e72d6a93e35f",
     "vary": "origin, access-control-request-method, access-control-request-headers",
@@ -638,8 +638,8 @@
                   "type": "STR",
                   "value": "localhost",
                   "required": true,
-                  "description": "IP address or domain name of the PostgreSQL server. e.g., 192.168.0.31, localhost, db.example.com",
-                  "description_ko": "PostgreSQL 서버의 IP 주소 또는 도메인명입니다. 예: 192.168.0.31, localhost, db.example.com"
+                  "description": "IP address or domain name of the PostgreSQL server. e.g., 192.0.2.31, localhost, db.example.com",
+                  "description_ko": "PostgreSQL 서버의 IP 주소 또는 도메인명입니다. 예: 192.0.2.31, localhost, db.example.com"
                 },
                 {
                   "id": "port",
@@ -705,8 +705,8 @@
                   "value": "",
                   "required": false,
                   "optional": true,
-                  "description": "PostgreSQL schema name. If empty, uses the default schema (public). e.g., x2bee_main, aww_main",
-                  "description_ko": "PostgreSQL 스키마 이름입니다. 비어있으면 기본 스키마(public)를 사용합니다. 예: x2bee_main, aww_main"
+                  "description": "PostgreSQL schema name. If empty, uses the default schema (public). e.g., demo_main, aww_main",
+                  "description_ko": "PostgreSQL 스키마 이름입니다. 비어있으면 기본 스키마(public)를 사용합니다. 예: demo_main, aww_main"
                 },
                 {
                   "id": "sample_rows_in_table_info",
@@ -1263,15 +1263,15 @@
           "nodes": [
             {
               "functionId": "agents",
-              "id": "agents/lotte",
-              "nodeName": "Agent Lotte (LotteGPT)",
-              "nodeNameKo": "롯데 에이전트 (LotteGPT)",
-              "description": "An agent that generates conversational responses using a custom LLM server (LotteGPT API). Supports tools, memory, and RAG context, functioning identically to the standard Xgen Agent.",
-              "description_ko": "자체 LLM 서버(LotteGPT API)를 사용하여 대화형 응답을 생성하는 에이전트입니다. 도구, 메모리, RAG 컨텍스트를 지원하며 표준 Xgen Agent와 동일하게 작동합니다.",
+              "id": "agents/custom_llm",
+              "nodeName": "Agent Custom LLM (CustomLLM)",
+              "nodeNameKo": "커스텀 LLM 에이전트 (CustomLLM)",
+              "description": "An agent that generates conversational responses using a custom LLM server (CustomLLM API). Supports tools, memory, and RAG context, functioning identically to the standard Xgen Agent.",
+              "description_ko": "자체 LLM 서버(CustomLLM API)를 사용하여 대화형 응답을 생성하는 에이전트입니다. 도구, 메모리, RAG 컨텍스트를 지원하며 표준 Xgen Agent와 동일하게 작동합니다.",
               "tags": [
                 "agent",
                 "chat",
-                "lottegpt",
+                "customllm",
                 "custom",
                 "stream",
                 "tools"
@@ -1366,10 +1366,10 @@
                   "id": "api_endpoint",
                   "name": "API Endpoint",
                   "type": "STR",
-                  "value": "https://ai-openapi.lotte.net:32001/api/lottegpt",
+                  "value": "https://llm.example.com/api/customllm",
                   "required": true,
-                  "description": "LotteGPT API endpoint URL (e.g., https://your-server.com/api/lottegpt). Automatically uses /stream endpoint for streaming.",
-                  "description_ko": "LotteGPT API 엔드포인트 URL입니다. (예: https://your-server.com/api/lottegpt). 스트리밍 시 자동으로 /stream 엔드포인트를 사용합니다."
+                  "description": "CustomLLM API endpoint URL (e.g., https://your-server.com/api/customllm). Automatically uses /stream endpoint for streaming.",
+                  "description_ko": "CustomLLM API 엔드포인트 URL입니다. (예: https://your-server.com/api/customllm). 스트리밍 시 자동으로 /stream 엔드포인트를 사용합니다."
                 },
                 {
                   "id": "api_token",
@@ -1377,8 +1377,8 @@
                   "type": "STR",
                   "value": "",
                   "required": true,
-                  "description": "LotteGPT API authentication token (Bearer Token). Requests without token if not set.",
-                  "description_ko": "LotteGPT API 인증 토큰 (Bearer Token)입니다. 설정되지 않은 경우 토큰 없이 요청합니다."
+                  "description": "CustomLLM API authentication token (Bearer Token). Requests without token if not set.",
+                  "description_ko": "CustomLLM API 인증 토큰 (Bearer Token)입니다. 설정되지 않은 경우 토큰 없이 요청합니다."
                 },
                 {
                   "id": "temperature",
